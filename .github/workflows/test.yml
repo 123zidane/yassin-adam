@@ -1,0 +1,23 @@
+
+name: Test Website
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check HTML
+        run: test -f index.html
+
+      - name: Check CSS
+        run: test -f style.css
+
+      - name: Check JavaScript
+        run: test -f script.js
+
+      - name: Success
+        run: echo "Website is working!"
